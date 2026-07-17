@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller de Bucles For - Axel Torres</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #1e293b;
+            --accent: #38bdf8;
+            --accent-light: #7dd3fc;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --success: #34d399;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, #0f1222 100%);
+            color: var(--text);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 1.2rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header .logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--accent);
+            letter-spacing: 0.5px;
+        }
+
+        header .nav-info {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            background: #111827;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            font-weight: 600;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #fff, var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero .subtitulo {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1300px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2.5rem 2rem;
+            flex: 1;
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Estructura Modular de Tarjeta */
+        .example-card {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(30, 41, 59, 0.4));
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+
+        .example-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(56, 189, 248, 0.12);
+        }
+
+        .card-info {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-info h3 {
+            color: var(--accent);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        
+        .output-section {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .output-label {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .output {
+            background: rgba(0, 0, 0, 0.25);
+            padding: 0.8rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            color: var(--success);
+            min-height: 56px;
+            max-height: 150px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .output:empty::before {
+            content: 'Haz clic en "Ejecutar" para interactuar...';
+            color: var(--text-muted);
+            font-style: italic;
+            font-size: 0.85rem;
+        }
+
+        
+        .button-group {
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            gap: 0.8rem;
+            background: rgba(30, 41, 59, 0.2);
+        }
+
+        button {
+            background: var(--accent);
+            color: var(--primary);
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            flex: 1;
+        }
+
+        button:hover {
+            background: var(--accent-light);
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+        }
+
+        .secondary-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .secondary-btn:hover {
+            background: var(--border);
+            color: var(--text);
+            box-shadow: none;
+        }
+
+        /* Footer */
+        footer {
+            background: #0b0f19;
+            border-top: 1px solid var(--border);
+            padding: 1.5rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        footer span {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        
+        @media (max-width: 768px) {
+            .examples-grid {
+                grid-template-columns: 1fr;
+            }
+            header {
+                padding: 1rem;
+            }
+            .container {
+                padding: 1.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">JS.BUCLES</div>
+        <div class="nav-info">ADSO &bull; SENA</div>
+    </header>
+
+    <section class="hero">
+        <h1>Taller de Bucles For</h1>
+        <div class="subtitulo">Ejecución interactiva de estructuras algorítmicas con visualización de resultados en tiempo real.</div>
+    </section>
+
+    <div class="container">
+        <div class="examples-grid">
+
+            <div class="example-card">
+                <div class="card-info">
+                    <h3>01. Lista al Valor</h3>
+                    <p>Muestra una lista secuencial de números desde el 0 hasta el valor entero tecleado por el usuario.</p>
+                </div>
+                <div class="output-section">
+                    <div class="output-label">Resultado:</div>
+                    <div class="output" id="out-1"></div>
+                </div>
+                <div class="button-group">
+                    <button onclick="runEj1()">Ejecutar</button>
+                    <button class="secondary-btn" onclick="clearOut('out-1')">Limpiar</button>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <div class="card-info">
+                    <h3>02. Cuenta Atrás</h3>
+                    <p>Genera una lista regresiva de números separados por comas desde el número introducido hasta el 0.</p>
+                </div>
+                <div class="output-section">
+                    <div class="output-label">Resultado:</div>
+                    <div class="output" id="out-2"></div>
+                </div>
+                <div class="button-group">
+                    <button onclick="runEj2()">Ejecutar</button>
+                    <button class="secondary-btn" onclick="clearOut('out-2')">Limpiar</button>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <div class="card-info">
+                    <h3>03. Números Pares</h3>
+                    <p>Genera una lista con todos los números pares positivos estrictamente por debajo del número tecleado.</p>
+                </div>
+                <div class="output-section">
+                    <div class="output-label">Resultado:</div>
+                    <div class="output" id="out-3"></div>
+                </div>
+                <div class="button-group">
+                    <button onclick="runEj3()">Ejecutar</button>
+                    <button class="secondary-btn" onclick="clearOut('out-3')">Limpiar</button>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <div class="card-info">
+                    <h3>04. Tabla de Multiplicar</h3>
+                    <p>Escribe de forma organizada la tabla de multiplicar (del 1 al 10) del número que digites.</p>
+                </div>
+                <div class="output-section">
+                    <div class="output-label">Resultado:</div>
+                    <div class="output" id="out-4"></div>
+                </div>
+                <div class="button-group">
+                    <button onclick="runEj4()">Ejecutar</button>
+                    <button class="secondary-btn" onclick="clearOut('out-4')">Limpiar</button>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <div class="card-info">
+                    <h3>05. Divisibles con Resto 2</h3>
+                    <p>Imprime los números menores al ingresado que al dividirlos por 3 dan como residuo o resto exactamente 2.</p>
+                </div>
+                <div class="output-section">
+                    <div class="output-label">Resultado:</div>
+                    <div class="output" id="out-5"></div>
+                </div>
+                <div class="button-group">
+                    <button onclick="runEj5()">Ejecutar</button>
+                    <button class="secondary-btn" onclick="clearOut('out-5')">Limpiar</button>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <div class="card-info">
+                    <h3>06. Repetir Letra</h3>
+                    <p>Pide una letra y un número entero para retornar la cadena de texto con la letra repetida en secuencia.</p>
+                </div>
+                <div class="output-section">
+                    <div class="output-label">Resultado:</div>
+                    <div class="output" id="out-6"></div>
+                </div>
+                <div class="button-group">
+                    <button onclick="runEj6()">Ejecutar</button>
+                    <button class="secondary-btn" onclick="clearOut('out-6')">Limpiar</button>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <div class="card-info">
+                    <h3>07. Contador Base 5</h3>
+                    <p>Ejecuta automáticamente un contador cíclico de dos dígitos en base 5 hasta llegar al límite fijado de 1:4.</p>
+                </div>
+                <div class="output-section">
+                    <div class="output-label">Resultado:</div>
+                    <div class="output" id="out-7"></div>
+                </div>
+                <div class="button-group">
+                    <button onclick="runEj7()">Ejecutar</button>
+                    <button class="secondary-btn" onclick="clearOut('out-7')">Limpiar</button>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <div class="card-info">
+                    <h3>08. Triángulo de Asteriscos</h3>
+                    <p>Construye un triángulo rectángulo escalonado con líneas crecientes de asteriscos según el alto digitado.</p>
+                </div>
+                <div class="output-section">
+                    <div class="output-label">Resultado:</div>
+                    <div class="output" id="out-8"></div>
+                </div>
+                <div class="button-group">
+                    <button onclick="runEj8()">Ejecutar</button>
+                    <button class="secondary-btn" onclick="clearOut('out-8')">Limpiar</button>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <div class="card-info">
+                    <h3>09. Suma de Enteros</h3>
+                    <p>Calcula matemáticamente la sumatoria acumulada de todos los enteros desde 0 hasta el número digitado.</p>
+                </div>
+                <div class="output-section">
+                    <div class="output-label">Resultado:</div>
+                    <div class="output" id="out-9"></div>
+                </div>
+                <div class="button-group">
+                    <button onclick="runEj9()">Ejecutar</button>
+                    <button class="secondary-btn" onclick="clearOut('out-9')">Limpiar</button>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <div class="card-info">
+                    <h3>10. Media Aritmética</h3>
+                    <p>Pide consecutivamente 4 números independientes y muestra la media o promedio resultante de la operación.</p>
+                </div>
+                <div class="output-section">
+                    <div class="output-label">Resultado:</div>
+                    <div class="output" id="out-10"></div>
+                </div>
+                <div class="button-group">
+                    <button onclick="runEj10()">Ejecutar</button>
+                    <button class="secondary-btn" onclick="clearOut('out-10')">Limpiar</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>Desarrollado por <span>Axel Torres</span> &copy; 2026 | Aprendiz ADSO SENA</p>
+    </footer>
+
+    <script>
+        function setOutput(id, val) {
+            document.getElementById(id).textContent = val;
+        }
+
+        function clearOut(id) {
+            document.getElementById(id).textContent = '';
+        }
+
+     
+        function runEj1() {
+            let num = parseInt(prompt("Introduce un número entero:"));
+            if (isNaN(num)) return;
+            let res = "";
+            for (let i = 0; i <= num; i++) {
+                res += (i === num) ? i : i + ", ";
+            }
+            setOutput('out-1', res);
+        }
+
+        function runEj2() {
+            let num = parseInt(prompt("Introduce un número entero para la cuenta atrás:"));
+            if (isNaN(num)) return;
+            let res = "";
+            for (let i = num; i >= 0; i--) {
+                res += (i === 0) ? i : i + ", ";
+            }
+            setOutput('out-2', res);
+        }
+
+        function runEj3() {
+            let num = parseInt(prompt("Introduce un número:"));
+            if (isNaN(num)) return;
+            let res = "";
+            for (let i = 0; i < num; i++) {
+                if (i % 2 === 0) {
+                    res += i + "\n";
+                }
+            }
+            setOutput('out-3', res.trim());
+        }
+
+        function runEj4() {
+            let num = parseInt(prompt("¿De qué número quieres la tabla de multiplicar?"));
+            if (isNaN(num)) return;
+            let res = "";
+            for (let i = 1; i <= 10; i++) {
+                res += `${num} x ${i} = ${num * i}\n`;
+            }
+            setOutput('out-4', res.trim());
+        }
+
+        function runEj5() {
+            let num = parseInt(prompt("Introduce un número:"));
+            if (isNaN(num)) return;
+            let res = "";
+            for (let i = 0; i < num; i++) {
+                if (i % 3 === 2) {
+                    res += i + ", ";
+                }
+            }
+            setOutput('out-5', res.substring(0, res.length - 2));
+        }
+
+        function runEj6() {
+            let letra = prompt("Introduce una letra:");
+            if (!letra) return;
+            let rep = parseInt(prompt("Introduce el número de repeticiones:"));
+            if (isNaN(rep)) return;
+            let res = "";
+            for (let i = 0; i < rep; i++) {
+                res += letra;
+            }
+            setOutput('out-6', res);
+        }
+
+        function runEj7() {
+            let res = "";
+            for (let i = 0; i <= 1; i++) {
+                for (let j = 0; j <= 4; j++) {
+                    if (i === 1 && j === 4) {
+                        res += i + ":" + j;
+                    } else {
+                        res += i + ":" + j + ", ";
+                    }
+                }
+            }
+            setOutput('out-7', res);
+        }
+
+        function runEj8() {
+            let lineas = parseInt(prompt("Introduce el número de líneas para el triángulo:"));
+            if (isNaN(lineas)) return;
+            let res = "";
+            for (let i = 1; i <= lineas; i++) {
+                let ast = "";
+                for (let j = 1; j <= i; j++) {
+                    ast += "*";
+                }
+                res += ast + "\n";
+            }
+            setOutput('out-8', res.trim());
+        }
+
+        function runEj9() {
+            let num = parseInt(prompt("Introduce un número entero positivo:"));
+            if (isNaN(num)) return;
+            let suma = 0;
+            for (let i = 0; i <= num; i++) {
+                suma += i;
+            }
+            setOutput('out-9', `Los números enteros de 0 a ${num} suman: ${suma}`);
+        }
+
+        function runEj10() {
+            let suma = 0;
+            for (let i = 1; i <= 4; i++) {
+                let num = parseFloat(prompt(`Introduce el número ${i} de 4:`));
+                if (isNaN(num)) return;
+                suma += num;
+            }
+            setOutput('out-10', `La media aritmética calculada es: ${suma / 4}`);
+        }
+    </script>
+</body>
+</html>
